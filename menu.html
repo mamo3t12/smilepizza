@@ -1,0 +1,751 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#ff8b19">
+    <title>المنيو | Smile Pizza</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --orange: #ff8b19;
+            --yellow: #ffc928;
+            --red: #ed4935;
+            --dark: #211b18;
+            --cream: #fff9ed;
+            --white: #fff;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: 125px;
+        }
+
+        body {
+            font-family: 'Cairo', sans-serif;
+            background: var(--cream);
+            color: var(--dark);
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        /* HEADER */
+
+        header {
+            background: white;
+            padding: 10px 7%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            box-shadow: 0 3px 20px #0000000c;
+        }
+
+        .logo img {
+            width: 85px;
+            height: 65px;
+            object-fit: contain;
+        }
+
+        .back-home {
+            background: var(--orange);
+            color: white;
+            padding: 10px 22px;
+            border-radius: 30px;
+            font-weight: 800;
+        }
+
+        /* HERO */
+
+        .menu-hero {
+            text-align: center;
+            padding: 65px 15px 55px;
+            background: linear-gradient(135deg, #ff8b19, #ffc928);
+            color: white;
+        }
+
+        .menu-hero h1 {
+            font-size: clamp(35px, 6vw, 55px);
+            font-weight: 900;
+        }
+
+        .menu-hero p {
+            font-size: 17px;
+            color: #59300d;
+            font-weight: 700;
+            margin-top: 8px;
+        }
+
+        .menu-mascot {
+            font-size: 75px;
+            display: inline-block;
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0) rotate(-5deg); }
+            50% { transform: translateY(-12px) rotate(5deg); }
+        }
+
+        /* NAVIGATION */
+
+        .menu-nav {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: white;
+            padding: 15px 10px;
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            box-shadow: 0 5px 20px #0000000c;
+        }
+
+        .menu-nav a {
+            padding: 9px 20px;
+            border-radius: 25px;
+            background: #fff3df;
+            color: var(--dark);
+            font-size: 14px;
+            font-weight: 800;
+            transition: .3s;
+        }
+
+        .menu-nav a:hover,
+        .menu-nav a.active {
+            background: var(--orange);
+            color: white;
+        }
+
+        /* GENERAL SECTIONS */
+
+        .menu-container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 45px auto;
+        }
+
+        .section-title {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 25px;
+        }
+
+        .section-title .emoji {
+            font-size: 35px;
+        }
+
+        .section-title h2 {
+            font-size: 29px;
+            font-weight: 900;
+        }
+
+        .section-title::after {
+            content: "";
+            height: 3px;
+            flex: 1;
+            background: linear-gradient(to left, var(--yellow), transparent);
+        }
+
+        /* PRODUCT GRID */
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 18px;
+        }
+
+        .product-card {
+            background: white;
+            border-radius: 20px;
+            padding: 20px;
+            border: 1px solid #f1e8db;
+            box-shadow: 0 5px 20px #00000006;
+            transition: .3s;
+        }
+
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 30px #ff8b1920;
+            border-color: var(--yellow);
+        }
+
+        .product-card h3 {
+            font-size: 18px;
+            font-weight: 900;
+            margin-bottom: 6px;
+        }
+
+        .description {
+            color: #888;
+            font-size: 13px;
+            line-height: 1.8;
+            min-height: 45px;
+        }
+
+        .prices {
+            display: flex;
+            gap: 10px;
+            margin-top: 15px;
+        }
+
+        .price {
+            flex: 1;
+            background: #fff6e7;
+            border-radius: 12px;
+            padding: 9px;
+            text-align: center;
+        }
+
+        .price small {
+            display: block;
+            color: #888;
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        .price strong {
+            display: block;
+            color: var(--red);
+            font-size: 19px;
+            font-weight: 900;
+        }
+
+        .single-price {
+            display: inline-block;
+            margin-top: 14px;
+            padding: 7px 20px;
+            background: var(--yellow);
+            border-radius: 20px;
+            font-size: 19px;
+            font-weight: 900;
+        }
+
+        /* EXTRAS */
+
+        .extras-table {
+            width: 100%;
+            background: white;
+            border-radius: 18px;
+            overflow: hidden;
+            border-collapse: collapse;
+            box-shadow: 0 5px 20px #00000006;
+        }
+
+        .extras-table th {
+            background: var(--dark);
+            color: white;
+            padding: 15px;
+        }
+
+        .extras-table td {
+            padding: 12px 15px;
+            text-align: center;
+            border-bottom: 1px solid #eee;
+            font-weight: 700;
+        }
+
+        .extras-table tr:last-child td {
+            border-bottom: none;
+        }
+
+        .extras-table tr:nth-child(even) {
+            background: #fff8eb;
+        }
+
+        .extras-table td:first-child {
+            text-align: right;
+        }
+
+        .extras-table .amount {
+            color: var(--red);
+            font-weight: 900;
+        }
+
+        /* OFFERS */
+
+        .offers-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+        }
+
+        .offer-card {
+            background: linear-gradient(135deg, #ed4935, #ff8b19);
+            color: white;
+            padding: 25px;
+            border-radius: 22px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .offer-card h3 {
+            font-size: 22px;
+            font-weight: 900;
+        }
+
+        .offer-card p {
+            margin: 8px 0;
+            line-height: 1.9;
+            font-size: 14px;
+        }
+
+        .offer-price {
+            display: inline-block;
+            background: white;
+            color: var(--red);
+            padding: 7px 22px;
+            border-radius: 25px;
+            font-size: 23px;
+            font-weight: 900;
+            margin-top: 8px;
+        }
+
+        .highlight-offer {
+            background: linear-gradient(135deg, #211b18, #493126);
+            border: 2px solid var(--yellow);
+        }
+
+        .highlight-offer .offer-price {
+            color: var(--dark);
+            background: var(--yellow);
+        }
+
+        /* WHATSAPP */
+
+        .order-section {
+            margin: 60px auto;
+            width: 90%;
+            max-width: 1100px;
+            text-align: center;
+            background: var(--dark);
+            padding: 45px 20px;
+            border-radius: 25px;
+            color: white;
+        }
+
+        .order-section h2 {
+            font-size: 28px;
+        }
+
+        .order-section p {
+            color: #ddd;
+            margin: 10px 0 20px;
+        }
+
+        .order-btn {
+            display: inline-block;
+            background: var(--orange);
+            padding: 13px 30px;
+            border-radius: 30px;
+            font-weight: 900;
+            transition: .3s;
+        }
+
+        .order-btn:hover {
+            background: var(--red);
+            transform: translateY(-4px);
+        }
+
+        /* FOOTER */
+
+        footer {
+            text-align: center;
+            background: white;
+            padding: 30px 15px;
+            color: #888;
+            font-size: 13px;
+        }
+
+        footer img {
+            width: 75px;
+            height: 55px;
+            object-fit: contain;
+        }
+
+        /* MOBILE */
+
+        @media(max-width: 850px) {
+            .products-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media(max-width: 550px) {
+            header {
+                padding: 8px 4%;
+            }
+
+            .logo img {
+                width: 65px;
+            }
+
+            .back-home {
+                font-size: 12px;
+                padding: 8px 13px;
+            }
+
+            .menu-hero {
+                padding: 45px 12px;
+            }
+
+            .menu-nav {
+                gap: 6px;
+                padding: 10px 5px;
+            }
+
+            .menu-nav a {
+                padding: 7px 11px;
+                font-size: 11px;
+            }
+
+            .menu-container {
+                width: 94%;
+                margin: 35px auto;
+            }
+
+            .section-title h2 {
+                font-size: 23px;
+            }
+
+            .products-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .offers-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .product-card {
+                padding: 17px;
+            }
+
+            .description {
+                min-height: auto;
+            }
+
+            .extras-table th,
+            .extras-table td {
+                padding: 10px 8px;
+                font-size: 13px;
+            }
+
+            .order-section h2 {
+                font-size: 22px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <a href="index.html" class="logo">
+        <img src="images/logo.png.png" alt="Smile Pizza">
+    </a>
+    <a href="index.html" class="back-home">الصفحة الرئيسية ←</a>
+</header>
+
+<section class="menu-hero">
+    <div class="menu-mascot">🍕😁</div>
+    <h1>OUR MENU</h1>
+    <p>اختار أكلك وخلي يومك يبتسم ❤️</p>
+</section>
+
+<nav class="menu-nav">
+    <a href="#pizza">🍕 البيتزا</a>
+    <a href="#crepe">🌯 الكريب</a>
+    <a href="#pasta">🍝 المكرونة</a>
+    <a href="#potato">🍟 البطاطس</a>
+    <a href="#extras">🧀 الإضافات</a>
+    <a href="#offers">🔥 العروض</a>
+</nav>
+
+<main class="menu-container">
+
+    <!-- PIZZA -->
+    <section id="pizza">
+        <div class="section-title">
+            <span class="emoji">🍕</span>
+            <h2>البيتزا</h2>
+        </div>
+
+        <div class="products-grid" id="pizza-list"></div>
+    </section>
+
+    <!-- CREPE -->
+    <section id="crepe" style="margin-top:65px">
+        <div class="section-title">
+            <span class="emoji">🌯</span>
+            <h2>الكريب</h2>
+        </div>
+        <div class="products-grid" id="crepe-list"></div>
+    </section>
+
+    <!-- PASTA -->
+    <section id="pasta" style="margin-top:65px">
+        <div class="section-title">
+            <span class="emoji">🍝</span>
+            <h2>المكرونة</h2>
+        </div>
+        <div class="products-grid" id="pasta-list"></div>
+    </section>
+
+    <!-- POTATO -->
+    <section id="potato" style="margin-top:65px">
+        <div class="section-title">
+            <span class="emoji">🍟</span>
+            <h2>البطاطس</h2>
+        </div>
+        <div class="products-grid" id="potato-list"></div>
+    </section>
+
+    <!-- EXTRAS -->
+    <section id="extras" style="margin-top:65px">
+        <div class="section-title">
+            <span class="emoji">🧀</span>
+            <h2>إضافات البيتزا والمكرونة والكريب</h2>
+        </div>
+
+        <table class="extras-table">
+            <thead>
+                <tr>
+                    <th>الإضافة</th>
+                    <th>L</th>
+                    <th>XL</th>
+                </tr>
+            </thead>
+            <tbody id="extras-list"></tbody>
+        </table>
+    </section>
+
+    <!-- OFFERS -->
+    <section id="offers" style="margin-top:65px">
+        <div class="section-title">
+            <span class="emoji">🔥</span>
+            <h2>عروض Smile Pizza</h2>
+        </div>
+
+        <div class="offers-grid">
+
+            <div class="offer-card highlight-offer">
+                <h3>⭐ عرض الشياكة</h3>
+                <p>ضيف 30 جنيه على الأوردر وخد بطاطس وحاجة ساقعة!</p>
+                <span class="offer-price">+30 ج</span>
+            </div>
+
+            <div class="offer-card">
+                <h3>🍕 بينزا فور سيزون</h3>
+                <p>ميكس جبن + سوسيس + فراخ + سلامي</p>
+                <span class="offer-price">210 ج</span>
+            </div>
+
+            <div class="offer-card">
+                <h3>🍕 عرض البيتزا المزدوجة</h3>
+                <p>بيتزا نص مارجريتا ونص من اختيارك ومعاها بيتزا صغيرة</p>
+                <span class="offer-price">220 ج</span>
+            </div>
+
+            <div class="offer-card">
+                <h3>🍝 لجرينسكو</h3>
+                <p>لجرينسكو مع بيتزا صغيرة</p>
+                <span class="offer-price">170 ج</span>
+            </div>
+
+            <div class="offer-card">
+                <h3>😁 عرض البيتزا الصغيرة</h3>
+                <p>بيتزا صغيرة سوسيس أو سلامي أو خضار أو سجق + بطاطس + حاجة ساقعة</p>
+                <span class="offer-price">100 ج</span>
+            </div>
+
+        </div>
+    </section>
+
+</main>
+
+<section class="order-section">
+    <h2>جعان؟ إحنا جاهزين! 😁</h2>
+    <p>كلمنا واطلب أكلك من Smile Pizza</p>
+    <a class="order-btn" href="https://wa.me/201013991212" target="_blank">
+        اطلب واتساب 💬
+    </a>
+</section>
+
+<footer>
+    <img src="images/logo.png.png" alt="Smile Pizza">
+    <p>بشتيل بجوار حلواني سمايل أمام فودافون</p>
+    <p>للطلب والاستفسار: 01013991212</p>
+    <p>© 2026 Smile Pizza - جميع الحقوق محفوظة</p>
+</footer>
+
+<script>
+    // PIZZA DATA
+    const pizzas = [
+        ["بيتزا مارجريتا", "صوص طماطم - جبنة موتزاريلا", 100, 135],
+        ["بيتزا ميكس جبن", "صوص طماطم - جبنة موتزاريلا - تشكيلة من الجبن", 135, 180],
+        ["بيتزا خضروات", "صوص طماطم - جبنة موتزاريلا - فلفل ألوان - زيتون - مشروم", 110, 145],
+        ["بيتزا سوسيس", "صوص طماطم - جبنة موتزاريلا - سوسيس", 130, 165],
+        ["بيتزا سلامي", "صوص طماطم - جبنة موتزاريلا - سلامي", 145, 190],
+        ["بيتزا سجق", "صوص طماطم - جبنة موتزاريلا - حلقات السجق", 165, 210],
+        ["بيتزا تشكن استربس", "صوص طماطم - جبنة موتزاريلا - قطع من الدجاج المقرمش", 145, 190],
+        ["بيتزا تشيكن", "صوص طماطم - جبنة موتزاريلا - قطع من الدجاج المشوي - فلفل ألوان - زيتون", 160, 205],
+        ["بيتزا تشيكن صوص باربكيو", "صوص طماطم - جبنة موتزاريلا - قطع من الدجاج المشوي - فلفل ألوان - زيتون - صوص باربكيو", 165, 210],
+        ["بيتزا تشيكن صوص رانش", "صوص طماطم - جبنة موتزاريلا - قطع من الدجاج المشوي - فلفل ألوان - زيتون - صوص رانش", 170, 210],
+        ["بيتزا سوبر رانش", "صوص رانش - جبنة موتزاريلا - قطع من الدجاج المشوي - فلفل ألوان - زيتون - صوص رانش", 180, 220],
+        ["بيتزا سوبر سوبريم", "صوص طماطم - جبنة موتزاريلا - لحمة مفرومة - سوسيس - سلامي - مشروم - فلفل ألوان - زيتون", 170, 210],
+        ["بيتزا بسطرمة", "صوص طماطم - جبنة موتزاريلا - فلفل ألوان - زيتون - بسطرمة", 170, 210],
+        ["بيتزا برجر فريش", "صوص طماطم - جبنة موتزاريلا - فلفل ألوان - زيتون - برجر", 170, 205],
+        ["بيتزا تونة", "صوص طماطم - جبنة موتزاريلا - فلفل ألوان - زيتون - تونة", 170, 205],
+        ["شوكليت", "بيتزا بالشوكولاتة", 40, 80],
+        ["بيتزا نصفين من اختيارك", "اختار نكهتين تحبهم", 175, 210]
+    ];
+
+    // CREPE DATA
+    const crepes = [
+        ["كريب بطاطس كاتشب ومايونيز", 30],
+        ["كريب بطاطس موتزاريلا", 45],
+        ["كريب موتزاريلا", 45],
+        ["كريب سوسيس", 85],
+        ["كريب سجق", 95],
+        ["كريب برجر فريش", 95],
+        ["كريب ميكس لحوم وفراخ", 120],
+        ["كريب لحوم مكس", 115],
+        ["كريب بانيه كرسبي كوكي", 70],
+        ["كريب بانيه كرسبي فريش", 100],
+        ["كريب استربس", 100],
+        ["كريب شاورما فراخ", 100],
+        ["كريب فاهيتا فراخ", 105],
+        ["كريب شيش طاووق", 105],
+        ["كريب فراخ بصوص الرانش", 105],
+        ["كريب مكس فراخ", 105],
+        ["كريب ميكس جبن", 75],
+        ["كريب نوتيلا", 50],
+        ["كريب فواكه", 90],
+        ["كريب بسطرمة", 120]
+    ];
+
+    // PASTA DATA
+    const pastas = [
+        ["سجق صوص أحمر", 60],
+        ["سجق صوص أبيض", 125],
+        ["لحمة مفرومة صوص أحمر", 105],
+        ["لحمة مفرومة صوص أبيض", 125],
+        ["سوسيس صوص أحمر", 50],
+        ["سوسيس صوص أبيض", 115],
+        ["نجرسكو", 125],
+        ["مكرونة سادة صوص أحمر", 40],
+        ["مكرونة سادة صوص أبيض", 80]
+    ];
+
+    // POTATO DATA
+    const potatoes = [
+        ["باكت بطاطس", 30],
+        ["علبة بطاطس", 55]
+    ];
+
+    // EXTRAS DATA
+    const extras = [
+        ["سجق", 45, 55],
+        ["بسطرمة", 45, 55],
+        ["سوسيس", 35, 45],
+        ["سلامي", 35, 45],
+        ["لحمة مفرومة", 45, 55],
+        ["فراخ", 45, 55],
+        ["استريبس", 45, 55],
+        ["زيتون", 15, 20],
+        ["مشروم", 20, 20],
+        ["كيري", 25, 35],
+        ["موتزاريلا", 25, 35],
+        ["حشو أطراف", 30, 40],
+        ["صوص رانش", 15, 20],
+        ["صوص باركيو", 15, 20],
+        ["صوص جبنة", 15, 20]
+    ];
+
+    // CREATE PRODUCT CARDS
+    function renderSizedProducts(items, containerId) {
+        const container = document.getElementById(containerId);
+
+        container.innerHTML = items.map(item => `
+            <article class="product-card">
+                <h3>${item[0]}</h3>
+                <p class="description">${item[1]}</p>
+                <div class="prices">
+                    <div class="price">
+                        <small>L</small>
+                        <strong>${item[2]} ج</strong>
+                    </div>
+                    <div class="price">
+                        <small>XL</small>
+                        <strong>${item[3]} ج</strong>
+                    </div>
+                </div>
+            </article>
+        `).join("");
+    }
+
+    function renderSimpleProducts(items, containerId) {
+        const container = document.getElementById(containerId);
+
+        container.innerHTML = items.map(item => `
+            <article class="product-card">
+                <h3>${item[0]}</h3>
+                <span class="single-price">${item[1]} ج</span>
+            </article>
+        `).join("");
+    }
+
+    function renderExtras() {
+        document.getElementById("extras-list").innerHTML =
+            extras.map(item => `
+                <tr>
+                    <td>${item[0]}</td>
+                    <td class="amount">${item[1]} ج</td>
+                    <td class="amount">${item[2]} ج</td>
+                </tr>
+            `).join("");
+    }
+
+    renderSizedProducts(pizzas, "pizza-list");
+    renderSimpleProducts(crepes, "crepe-list");
+    renderSimpleProducts(pastas, "pasta-list");
+    renderSimpleProducts(potatoes, "potato-list");
+    renderExtras();
+
+    // ACTIVE CATEGORY
+    const links = document.querySelectorAll(".menu-nav a");
+
+    const sections = document.querySelectorAll("main section[id]");
+
+    window.addEventListener("scroll", () => {
+        let current = "";
+
+        sections.forEach(section => {
+            if (window.scrollY >= section.offsetTop - 180) {
+                current = section.id;
+            }
+        });
+
+        links.forEach(link => {
+            link.classList.toggle(
+                "active",
+                link.getAttribute("href") === "#" + current
+            );
+        });
+    });
+</script>
+
+</body>
+</html>
